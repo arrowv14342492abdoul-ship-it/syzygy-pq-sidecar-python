@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "syzygy-pq-sidecar"
+version = "1.0.0"
+description = "Post-Quantum FIPS 203 ML-KEM-1024 + FIPS 204 ML-DSA-87 + SHA-512||SHA3-512 HKDF-SHA-512 sidecar envelope and CNSA 2.0 policy verifier."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [
+  { name = "Syzygy Holdings B.V.", email = "security@syzygy-pqc.eu" },
+]
+keywords = [
+  "post-quantum",
+  "pqc",
+  "ml-kem-1024",
+  "ml-dsa-87",
+  "fips-203",
+  "fips-204",
+  "cnsa-2.0",
+  "sidecar",
+  "hkdf-sha-512",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security :: Cryptography",
+]
+dependencies = [
+  "cryptography>=49.0.0",
+]
+
+[project.urls]
+Homepage = "https://syzygy-pqc.eu/?mesh=pq"
+Documentation = "https://syzygy-pqc.eu/llms.txt"
+Repository = "https://github.com/arrowv14342492abdoul-ship-it/syzygy-pq-sidecar-python"
+Security = "https://syzygy-pqc.eu/.well-known/security.txt"
+
+[project.scripts]
+syzygy-pq-sidecar = "syzygy_pq_sidecar.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/syzygy_pq_sidecar"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/tests",
+  "/README.md",
+  "/LICENSE",
+  "/NOTICE",
+  "/SECURITY.md",
+  "/pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

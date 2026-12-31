@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: Apache-2.0
+"""SYZYGY Post-Quantum Sidecar Python SDK (FIPS 203 ML-KEM-1024 + FIPS 204 ML-DSA-87)."""
+
+from .crypto import (
+    DUAL_HASH_DOMAIN,
+    ENVELOPE_SCHEMA_VERSION,
+    ML_DSA_87_PUBLIC_KEY_BYTES,
+    ML_DSA_87_SIGNATURE_BYTES,
+    ML_KEM_1024_CIPHERTEXT_BYTES,
+    ML_KEM_1024_PUBLIC_KEY_BYTES,
+    ML_KEM_1024_SHARED_SECRET_BYTES,
+    DualHashDigest,
+    SidecarCryptoError,
+    derive_hkdf_sha512,
+    dual_hash_v2,
+    export_ml_dsa_87_public_raw,
+    export_ml_kem_1024_public_raw,
+    generate_ml_dsa_87_keypair,
+    generate_ml_kem_1024_keypair,
+    load_ml_dsa_87_public_raw,
+    load_ml_kem_1024_public_raw,
+    open_sidecar_envelope,
+    seal_sidecar_envelope,
+    sign_ml_dsa_87,
+    verify_ml_dsa_87,
+)
+from .policy import (
+    SAMPLE_PASS_POLICY,
+    SAMPLE_VETO_POLICY,
+    PolicyRuleFinding,
+    PolicyVerificationResult,
+    sign_sidecar_policy,
+    verify_sidecar_policy,
+)
+
+__version__ = "1.0.0"
+
+__all__ = [
+    "__version__",
+    "DUAL_HASH_DOMAIN",
+    "ENVELOPE_SCHEMA_VERSION",
+    "ML_DSA_87_PUBLIC_KEY_BYTES",
+    "ML_DSA_87_SIGNATURE_BYTES",
+    "ML_KEM_1024_CIPHERTEXT_BYTES",
+    "ML_KEM_1024_PUBLIC_KEY_BYTES",
+    "ML_KEM_1024_SHARED_SECRET_BYTES",
+    "DualHashDigest",
+    "SidecarCryptoError",
+    "derive_hkdf_sha512",
+    "dual_hash_v2",
+    "export_ml_dsa_87_public_raw",
+    "export_ml_kem_1024_public_raw",
+    "generate_ml_dsa_87_keypair",
+    "generate_ml_kem_1024_keypair",
+    "load_ml_dsa_87_public_raw",
+    "load_ml_kem_1024_public_raw",
+    "open_sidecar_envelope",
+    "seal_sidecar_envelope",
+    "sign_ml_dsa_87",
+    "verify_ml_dsa_87",
+    "SAMPLE_PASS_POLICY",
+    "SAMPLE_VETO_POLICY",
+    "PolicyRuleFinding",
+    "PolicyVerificationResult",
+    "sign_sidecar_policy",
+    "verify_sidecar_policy",
+]

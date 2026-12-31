@@ -1,0 +1,15 @@
+SYZYGY Post-Quantum Sidecar Python SDK (syzygy-pq-sidecar)
+Copyright 2026 Syzygy Holdings B.V. (Netherlands · EU ITAR-Free)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0.
+
+Standalone Dual-Entity Governance Notice:
+- EU & Global commercial/open-source distribution: Syzygy Holdings B.V. (Netherlands)
+- Independent standalone US distribution: Syzygy Defense, Inc. (Delaware, USA · Zero FOCI)
+
+Cryptographic Backend Notice:
+- Uses `cryptography` (PyCA, Apache-2.0 / BSD-3-Clause) for FIPS 203 ML-KEM-1024,
+  FIPS 204 ML-DSA-87, HKDF-SHA-512, and AES-256-GCM.
+- Pure-Python / PyCA wheel distribution is NOT independently NIST CMVP FIPS 140-3 validated.

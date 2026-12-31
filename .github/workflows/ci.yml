@@ -1,0 +1,31 @@
+name: syzygy-pq-sidecar Python CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package and test/build tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e . pytest build "hatchling>=1.27.0"
+      - name: Run pytest suite
+        run: pytest -v
+      - name: Run CLI self-test
+        run: syzygy-pq-sidecar selftest --json
+      - name: Build PEP 639 wheel and sdist
+        run: python -m build --no-isolation
